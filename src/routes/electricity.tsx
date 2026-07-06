@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, PageShell, StatCard, DataTable } from "@/components/page-shell";
 import { electricityRecords, electricitySummary, formatINR } from "@/lib/temple-data";
+import { ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/electricity")({
   head: () => ({
@@ -48,6 +49,23 @@ function Electricity() {
                   {r.status}
                 </span>
               ),
+            },
+            {
+              key: "billUrl",
+              label: "Bill Image",
+              render: (r) =>
+                r.billUrl ? (
+                  <a
+                    href={r.billUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                  >
+                    View Bill <ExternalLink className="h-3 w-3" />
+                  </a>
+                ) : (
+                  <span className="text-xs text-muted-foreground">—</span>
+                ),
             },
           ]}
           rows={electricityRecords}

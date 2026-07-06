@@ -35,7 +35,7 @@ function Vargani() {
         <DataTable<Row>
           columns={[
             { key: "family", label: "Family Name" },
-            { key: "mobile", label: "Mobile" },
+            { key: "city", label: "City" },
             {
               key: "amount",
               label: "Amount Paid",

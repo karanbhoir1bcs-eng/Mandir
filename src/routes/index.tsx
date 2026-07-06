@@ -149,7 +149,6 @@ function Home() {
                 <div className="grid h-14 w-14 place-items-center rounded-2xl temple-gradient text-cream shadow-[var(--shadow-soft)]">
                   <c.icon className="h-7 w-7" strokeWidth={2.25} />
                 </div>
-                <span className="text-2xl text-gold">॥</span>
               </div>
               <h3 className="mt-5 font-display text-2xl font-bold text-deep-red">
                 {c.title}
@@ -157,14 +156,7 @@ function Home() {
                   ({c.marathi})
                 </span>
               </h3>
-              <ul className="mt-4 space-y-2 border-t border-border/60 pt-4 text-sm">
-                {c.lines.map((li) => (
-                  <li key={li.l} className="flex items-center justify-between gap-3">
-                    <span className="text-muted-foreground">{li.l}</span>
-                    <span className="font-semibold text-foreground">{li.v}</span>
-                  </li>
-                ))}
-              </ul>
+
               <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-primary transition group-hover:gap-3">
                 View details <ArrowRight className="h-4 w-4" />
               </div>

@@ -10,7 +10,7 @@ export const TEMPLE = {
   phone: "+91 98765 43210",
   email: "shreemahadevmandir@village.in",
   mapUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.5!2d73.0!3d18.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sTemple!5e0!3m2!1sen!2sin!4v1700000000000",
+    "https://maps.google.com/maps?q=19.596026,73.063481&z=18&output=embed",
 };
 
 export const varganiSummary = {
@@ -20,14 +20,14 @@ export const varganiSummary = {
 };
 
 export const varganiRecords = [
-  { family: "Sharma Kutumb", mobile: "9876543210", amount: 1500, date: "2025-05-12", status: "Paid" },
-  { family: "Patil Kutumb", mobile: "9823456781", amount: 1500, date: "2025-05-15", status: "Paid" },
-  { family: "Deshmukh Kutumb", mobile: "9812345670", amount: 0, date: "—", status: "Pending" },
-  { family: "Joshi Kutumb", mobile: "9834567812", amount: 2100, date: "2025-05-18", status: "Paid" },
-  { family: "Kulkarni Kutumb", mobile: "9845678123", amount: 1500, date: "2025-05-20", status: "Paid" },
-  { family: "More Kutumb", mobile: "9856781234", amount: 0, date: "—", status: "Pending" },
-  { family: "Jadhav Kutumb", mobile: "9867812345", amount: 1500, date: "2025-05-22", status: "Paid" },
-  { family: "Salunke Kutumb", mobile: "9878123456", amount: 1500, date: "2025-05-25", status: "Paid" },
+  { family: "Sharma Kutumb", city: "Rampur", amount: 1500, date: "2025-05-12", status: "Paid" },
+  { family: "Patil Kutumb", city: "Pune", amount: 1500, date: "2025-05-15", status: "Paid" },
+  { family: "Deshmukh Kutumb", city: "Mumbai", amount: 0, date: "—", status: "Pending" },
+  { family: "Joshi Kutumb", city: "Rampur", amount: 2100, date: "2025-05-18", status: "Paid" },
+  { family: "Kulkarni Kutumb", city: "Thane", amount: 1500, date: "2025-05-20", status: "Paid" },
+  { family: "More Kutumb", city: "Navi Mumbai", amount: 0, date: "—", status: "Pending" },
+  { family: "Jadhav Kutumb", city: "Rampur", amount: 1500, date: "2025-05-22", status: "Paid" },
+  { family: "Salunke Kutumb", city: "Kalyan", amount: 1500, date: "2025-05-25", status: "Paid" },
 ] as const;
 
 export const donationSummary = {
@@ -36,12 +36,12 @@ export const donationSummary = {
 };
 
 export const donationRecords = [
-  { donor: "Ramesh Sharma", amount: 11000, purpose: "Annual Mahotsav", date: "2025-04-02" },
-  { donor: "Sunita Patil", amount: 5100, purpose: "Deva Batti", date: "2025-04-14" },
-  { donor: "Anil Deshmukh", amount: 21000, purpose: "Temple Renovation", date: "2025-04-20" },
-  { donor: "Meera Joshi", amount: 2500, purpose: "Prasad Fund", date: "2025-05-01" },
-  { donor: "Vikram Kulkarni", amount: 15000, purpose: "Annadanam", date: "2025-05-08" },
-  { donor: "Anonymous Devotee", amount: 51000, purpose: "General Fund", date: "2025-05-11" },
+  { donor: "Ramesh Sharma", city: "Mumbai", amount: 11000, purpose: "Annual Mahotsav", date: "2025-04-02" },
+  { donor: "Sunita Patil", city: "Pune", amount: 5100, purpose: "Deva Batti", date: "2025-04-14" },
+  { donor: "Anil Deshmukh", city: "Thane", amount: 21000, purpose: "Temple Renovation", date: "2025-04-20" },
+  { donor: "Meera Joshi", city: "Navi Mumbai", amount: 2500, purpose: "Prasad Fund", date: "2025-05-01" },
+  { donor: "Vikram Kulkarni", city: "Nashik", amount: 15000, purpose: "Annadanam", date: "2025-05-08" },
+  { donor: "Anonymous Devotee", city: "Unknown", amount: 51000, purpose: "General Fund", date: "2025-05-11" },
 ] as const;
 
 export const devaBattiSummary = {
@@ -63,12 +63,12 @@ export const electricitySummary = {
 };
 
 export const electricityRecords = [
-  { month: "January 2025", amount: 3120, date: "2025-02-05", status: "Paid" },
-  { month: "February 2025", amount: 2980, date: "2025-03-04", status: "Paid" },
-  { month: "March 2025", amount: 3540, date: "2025-04-06", status: "Paid" },
-  { month: "April 2025", amount: 3680, date: "2025-05-05", status: "Paid" },
-  { month: "May 2025", amount: 3450, date: "2025-06-04", status: "Paid" },
-  { month: "June 2025", amount: 3720, date: "—", status: "Pending" },
+  { month: "January 2025", amount: 3120, date: "2025-02-05", status: "Paid", billUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+  { month: "February 2025", amount: 2980, date: "2025-03-04", status: "Paid", billUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+  { month: "March 2025", amount: 3540, date: "2025-04-06", status: "Paid", billUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+  { month: "April 2025", amount: 3680, date: "2025-05-05", status: "Paid", billUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+  { month: "May 2025", amount: 3450, date: "2025-06-04", status: "Paid", billUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" },
+  { month: "June 2025", amount: 3720, date: "—", status: "Pending", billUrl: "" },
 ] as const;
 
 export const expensesSummary = {

@@ -110,11 +110,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <Scripts />
       </body>
@@ -122,13 +122,38 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+import { AuthProvider, useAuth } from "../contexts/auth-context";
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
+    <AuthProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthGuard>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </AuthGuard>
+      </QueryClientProvider>
+    </AuthProvider>
   );
+}
+
+function AuthGuard({ children }: { children: ReactNode }) {
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    // Basic protection: If not authenticated and not on login page, redirect
+    if (!isAuthenticated && router.state.location.pathname !== "/login") {
+      router.navigate({ to: "/login", replace: true });
+    }
+  }, [isAuthenticated, router.state.location.pathname, router]);
+
+  // If not authenticated and not on login page, render nothing to prevent flash
+  if (!isAuthenticated && router.state.location.pathname !== "/login") {
+    return null;
+  }
+
+  return <>{children}</>;
 }

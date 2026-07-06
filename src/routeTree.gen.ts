@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VarganiRouteImport } from './routes/vargani'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as ElectricityRouteImport } from './routes/electricity'
 import { Route as DonationsRouteImport } from './routes/donations'
@@ -22,6 +23,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const VarganiRoute = VarganiRouteImport.update({
   id: '/vargani',
   path: '/vargani',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpensesRoute = ExpensesRouteImport.update({
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/donations': typeof DonationsRoute
   '/electricity': typeof ElectricityRoute
   '/expenses': typeof ExpensesRoute
+  '/login': typeof LoginRoute
   '/vargani': typeof VarganiRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/donations': typeof DonationsRoute
   '/electricity': typeof ElectricityRoute
   '/expenses': typeof ExpensesRoute
+  '/login': typeof LoginRoute
   '/vargani': typeof VarganiRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/donations': typeof DonationsRoute
   '/electricity': typeof ElectricityRoute
   '/expenses': typeof ExpensesRoute
+  '/login': typeof LoginRoute
   '/vargani': typeof VarganiRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/donations'
     | '/electricity'
     | '/expenses'
+    | '/login'
     | '/vargani'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/donations'
     | '/electricity'
     | '/expenses'
+    | '/login'
     | '/vargani'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/donations'
     | '/electricity'
     | '/expenses'
+    | '/login'
     | '/vargani'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   DonationsRoute: typeof DonationsRoute
   ElectricityRoute: typeof ElectricityRoute
   ExpensesRoute: typeof ExpensesRoute
+  LoginRoute: typeof LoginRoute
   VarganiRoute: typeof VarganiRoute
 }
 
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/vargani'
       fullPath: '/vargani'
       preLoaderRoute: typeof VarganiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expenses': {
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   DonationsRoute: DonationsRoute,
   ElectricityRoute: ElectricityRoute,
   ExpensesRoute: ExpensesRoute,
+  LoginRoute: LoginRoute,
   VarganiRoute: VarganiRoute,
 }
 export const routeTree = rootRouteImport

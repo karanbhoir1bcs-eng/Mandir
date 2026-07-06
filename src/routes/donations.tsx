@@ -34,6 +34,7 @@ function Donations() {
         <DataTable<Row>
           columns={[
             { key: "donor", label: "Donor Name" },
+            { key: "city", label: "City" },
             { key: "amount", label: "Amount", render: (r) => formatINR(r.amount) },
             { key: "purpose", label: "Purpose" },
             { key: "date", label: "Date" },
